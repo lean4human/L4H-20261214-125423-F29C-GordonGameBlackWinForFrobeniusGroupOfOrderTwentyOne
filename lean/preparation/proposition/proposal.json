@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Theorem 4",
+      "id": "source-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ¬ gordonFirstWins f21Advance 0 ∧\n    terracePlay f21Advance 0 f21Terrace ∧ f21Terrace.length = 20 ∧\n    ∀ steps, terracePlay f21Advance 0 steps → steps.length ≤ 20",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-c262965d62f70dc51e8c152fd505c78fbb3d31f9",
+  "reading": {
+    "en": {
+      "contribution": "This instance combines an odd-order full terrace with a separate assertion about optimal play.",
+      "credit": "Mendelsohn and independently Dénes and Török established sequenceability. Tong Niu determined the game winner.",
+      "motivation": "This instance combines an odd-order full terrace with a separate assertion about optimal play.",
+      "statement": "Black has a winning strategy on the nonabelian Frobenius group of order $21$. This group has a legal full directed terrace of $20$ steps, the maximum possible length.",
+      "title": "Black wins the Gordon game on the Frobenius group of order twenty-one"
+    },
+    "zh": {
+      "contribution": "这个例子同时给出奇数阶的完整序列和最优对局的胜负。",
+      "credit": "Mendelsohn 以及独立完成此工作的 Dénes 和 Török 证明了该群具有序列性。Tong Niu 确定了 Gordon 游戏的胜方。",
+      "motivation": "这个例子同时给出奇数阶的完整序列和最优对局的胜负。",
+      "statement": "在 $21$ 阶非交换 Frobenius 群上，黑方有必胜策略。这个群存在长为 $20$ 步的完整有向台阶序列，且任何合法对局至多有这么多步。",
+      "title": "二十一阶 Frobenius 群上的 Gordon 游戏由黑方必胜"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-125423-F29C-GordonGameBlackWinForFrobeniusGroupOfOrderTwentyOne",
+  "review_scope": {
+    "boundary_cases": "Check the original order and inclusivity of each finite range. Terminal means the next player has no legal move.",
+    "correspondence": {
+      "conclusion": "Black has a winning strategy on the nonabelian Frobenius group of order $21$. This group has a legal full directed terrace of $20$ steps, the maximum possible length.",
+      "correspondence": "This instance combines an odd-order full terrace with a separate assertion about optimal play.",
+      "definitions": "The file gives the legal steps and finite minimax definition, with the stated group and parameters.",
+      "hypotheses": "Use the finite group with the stated order or multiplication. In the Gordon game White starts at the identity. Both the new position and the step must be unused. A player who cannot move loses.",
+      "reviewer": "site-review-n8mGBfza9UjYnO0SSGx51iWUSNOpiaDMbHeJrH-Z4Yk",
+      "scope": "Page 6, Theorem 4, with proof continued on page 7",
+      "source_statement": "Theorem 4"
+    },
+    "dependencies": "Lean and Mathlib finite sets, finite types and natural number arithmetic.",
+    "domains": "Finite groups represented by tables or explicit finite operations. Cyclic groups are additive residue groups.",
+    "nonvacuity": "The concrete groups and game starts exist for each specified order. The prime conjecture includes every prime past five.",
+    "preparer": "site-publication-c262965d62f70dc51e8c152fd505c78fbb3d31f9",
+    "reviewer": "site-review-n8mGBfza9UjYnO0SSGx51iWUSNOpiaDMbHeJrH-Z4Yk",
+    "source_sha256": "9d5b493b839c391078aac713ff9e237cc0354c1dfff613feb56d65c416578bd9",
+    "target_digest": "99e7dd812bd6ce51f9d41f2464a0ab40c025557023341274409e3e56f21165c6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tong Niu"
+    ],
+    "locator": "Page 6, Theorem 4, with proof continued on page 7",
+    "path": "README.md",
+    "prior_credit": "Mendelsohn and independently Dénes and Török established sequenceability. Tong Niu determined the game winner.",
+    "revision": "c262965d62f70dc51e8c152fd505c78fbb3d31f9",
+    "sha256": "9d5b493b839c391078aac713ff9e237cc0354c1dfff613feb56d65c416578bd9"
+  },
+  "source_digest": "9d5b493b839c391078aac713ff9e237cc0354c1dfff613feb56d65c416578bd9",
+  "sources": {
+    "README.md": {
+      "sha256": "9d5b493b839c391078aac713ff9e237cc0354c1dfff613feb56d65c416578bd9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef gordonLegal {G : Type*} [DecidableEq G] (advance : G → G → G)\n    (current : G) (visited used : Finset G) (step : G) : Prop :=\n  step ∉ used ∧ advance current step ∉ visited\n\ndef gordonWins {G : Type*} [DecidableEq G] (advance : G → G → G) :\n    ℕ → G → Finset G → Finset G → Prop\n  | 0, _, _, _ => False\n  | fuel + 1, current, visited, used =>\n      ∃ step, gordonLegal advance current visited used step ∧\n        ¬ gordonWins advance fuel (advance current step)\n          (insert (advance current step) visited) (insert step used)\n\ndef gordonFirstWins {G : Type*} [Fintype G] [DecidableEq G]\n    (advance : G → G → G) (identity : G) : Prop :=\n  gordonWins advance (Fintype.card G) identity {identity} ∅\n\ndef terracePositions {G : Type*} (advance : G → G → G) (identity : G)\n    (steps : List G) : List G :=\n  steps.scanl advance identity\n\ndef terracePlay {G : Type*} (advance : G → G → G) (identity : G)\n    (steps : List G) : Prop :=\n  steps.Nodup ∧ identity ∉ steps ∧ (terracePositions advance identity steps).Nodup\n\ndef f21Advance (a b : Fin 21) : Fin 21 :=\n  ⟨((a.val / 7 + b.val / 7) % 3) * 7 + (a.val % 7 + 2 ^ (a.val / 7) * (b.val % 7)) % 7,\n    by omega⟩\n\ndef f21Terrace : List (Fin 21) :=\n  [1,2,3,5,7,4,8,6,12,17,15,9,14,13,20,11,18,10,19,16]\n\ndef wishpool_target_prop : Prop :=\n  ¬ gordonFirstWins f21Advance 0 ∧\n    terracePlay f21Advance 0 f21Terrace ∧ f21Terrace.length = 20 ∧\n    ∀ steps, terracePlay f21Advance 0 steps → steps.length ≤ 20\n",
+    "state": "preparing",
+    "target_digest": "99e7dd812bd6ce51f9d41f2464a0ab40c025557023341274409e3e56f21165c6"
+  },
+  "target_id": "proposition"
+}

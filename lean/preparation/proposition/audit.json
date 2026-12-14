@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "累计位置包含初始点，故二十步恰好用完二十一个位置。",
+      "clause": "source-claim",
+      "conclusion": "初态先手无胜策，给出的步长合法并达到二十步上界。",
+      "definitions": "七阶正规子群配三阶乘二作用，表中零为单位元。",
+      "dependencies": "胜负来自博弈搜索，最长长度来自遍历与位置单射。",
+      "hypotheses": "初始仅访问零，完整见证由二十个非单位步长构成。",
+      "nonvacuity": "给定二十步可按模七和模三运算直接检查。",
+      "quantifiers": "固定二十一阶非交换群，同时对每条合法局验证长度上界。",
+      "scope_and_credit": "第六至七页定理四同时记录可完整走完和后手必胜。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "69ea4ffa4e406b0d2e5d1a4a86dcef076daeb7ce948d604ee19ddfae78ec6393",
+  "repository": "lean4human/L4H-20261214-125423-F29C-GordonGameBlackWinForFrobeniusGroupOfOrderTwentyOne",
+  "reviewer_operation": "site-review-n8mGBfza9UjYnO0SSGx51iWUSNOpiaDMbHeJrH-Z4Yk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定二十一阶非交换群，同时对每条合法局验证长度上界。七阶正规子群配三阶乘二作用，表中零为单位元。初始仅访问零，完整见证由二十个非单位步长构成。初态先手无胜策，给出的步长合法并达到二十步上界。累计位置包含初始点，故二十步恰好用完二十一个位置。给定二十步可按模七和模三运算直接检查。胜负来自博弈搜索，最长长度来自遍历与位置单射。第六至七页定理四同时记录可完整走完和后手必胜。",
+  "source_digest": "9d5b493b839c391078aac713ff9e237cc0354c1dfff613feb56d65c416578bd9",
+  "target_id": "proposition"
+}
