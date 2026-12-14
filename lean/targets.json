@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "99e7dd812bd6ce51f9d41f2464a0ab40c025557023341274409e3e56f21165c6",
-      "source": {
-        "revision": "c262965d62f70dc51e8c152fd505c78fbb3d31f9",
-        "path": "README.md",
-        "sha256": "9d5b493b839c391078aac713ff9e237cc0354c1dfff613feb56d65c416578bd9",
-        "authors": [
-          "Tong Niu"
-        ],
-        "locator": "Page 6, Theorem 4, with proof continued on page 7",
-        "prior_credit": "Mendelsohn and independently Dénes and Török established sequenceability. Tong Niu determined the game winner."
-      },
       "reading": {
         "en": {
           "statement": "Black has a winning strategy on the nonabelian Frobenius group of order $21$. This group has a legal full directed terrace of $20$ steps, the maximum possible length.",
@@ -35,7 +23,43 @@
           "title": "二十一阶 Frobenius 群上的 Gordon 游戏由黑方必胜",
           "value": "这个例子同时给出奇数阶的完整序列和最优对局的胜负。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Check the original order and inclusivity of each finite range. Terminal means the next player has no legal move.",
+        "correspondence": {
+          "conclusion": "Black has a winning strategy on the nonabelian Frobenius group of order $21$. This group has a legal full directed terrace of $20$ steps, the maximum possible length.",
+          "correspondence": "This instance combines an odd-order full terrace with a separate assertion about optimal play.",
+          "definitions": "The file gives the legal steps and finite minimax definition, with the stated group and parameters.",
+          "hypotheses": "Use the finite group with the stated order or multiplication. In the Gordon game White starts at the identity. Both the new position and the step must be unused. A player who cannot move loses.",
+          "reviewer": "site-review-n8mGBfza9UjYnO0SSGx51iWUSNOpiaDMbHeJrH-Z4Yk",
+          "scope": "Page 6, Theorem 4, with proof continued on page 7",
+          "source_statement": "Theorem 4"
+        },
+        "dependencies": "Lean and Mathlib finite sets, finite types and natural number arithmetic.",
+        "domains": "Finite groups represented by tables or explicit finite operations. Cyclic groups are additive residue groups.",
+        "evidence": {
+          "audit_sha256": "de8329178b22b6b18a7154f9cc36dd4c4c8a7a81aa57f967dc9ac900c32750e0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "69ea4ffa4e406b0d2e5d1a4a86dcef076daeb7ce948d604ee19ddfae78ec6393"
+        },
+        "nonvacuity": "The concrete groups and game starts exist for each specified order. The prime conjecture includes every prime past five.",
+        "preparer": "site-publication-c262965d62f70dc51e8c152fd505c78fbb3d31f9",
+        "reviewer": "site-review-n8mGBfza9UjYnO0SSGx51iWUSNOpiaDMbHeJrH-Z4Yk",
+        "source_sha256": "9d5b493b839c391078aac713ff9e237cc0354c1dfff613feb56d65c416578bd9",
+        "target_digest": "99e7dd812bd6ce51f9d41f2464a0ab40c025557023341274409e3e56f21165c6"
+      },
+      "source": {
+        "authors": [
+          "Tong Niu"
+        ],
+        "locator": "Page 6, Theorem 4, with proof continued on page 7",
+        "path": "README.md",
+        "prior_credit": "Mendelsohn and independently Dénes and Török established sequenceability. Tong Niu determined the game winner.",
+        "revision": "c262965d62f70dc51e8c152fd505c78fbb3d31f9",
+        "sha256": "9d5b493b839c391078aac713ff9e237cc0354c1dfff613feb56d65c416578bd9"
+      },
+      "state": "ready",
+      "target_digest": "99e7dd812bd6ce51f9d41f2464a0ab40c025557023341274409e3e56f21165c6"
     }
   }
 }
