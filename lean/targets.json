@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-125423-F29C-GordonGameBlackWinForFrobeniusGroupOfOrderTwentyOne",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "99e7dd812bd6ce51f9d41f2464a0ab40c025557023341274409e3e56f21165c6",
+      "source": {
+        "revision": "c262965d62f70dc51e8c152fd505c78fbb3d31f9",
+        "path": "README.md",
+        "sha256": "9d5b493b839c391078aac713ff9e237cc0354c1dfff613feb56d65c416578bd9",
+        "authors": [
+          "Tong Niu"
+        ],
+        "locator": "Page 6, Theorem 4, with proof continued on page 7",
+        "prior_credit": "Mendelsohn and independently Dénes and Török established sequenceability. Tong Niu determined the game winner."
+      },
+      "reading": {
+        "en": {
+          "statement": "Black has a winning strategy on the nonabelian Frobenius group of order $21$. This group has a legal full directed terrace of $20$ steps, the maximum possible length.",
+          "title": "Black wins the Gordon game on the Frobenius group of order twenty-one",
+          "value": "This instance combines an odd-order full terrace with a separate assertion about optimal play."
+        },
+        "zh": {
+          "statement": "在 $21$ 阶非交换 Frobenius 群上，黑方有必胜策略。这个群存在长为 $20$ 步的完整有向台阶序列，且任何合法对局至多有这么多步。",
+          "title": "二十一阶 Frobenius 群上的 Gordon 游戏由黑方必胜",
+          "value": "这个例子同时给出奇数阶的完整序列和最优对局的胜负。"
+        }
+      }
+    }
+  }
 }
